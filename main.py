@@ -36,6 +36,9 @@ def trigger_export_task(
             "request": {
                 "spaceId": space_id,
                 "shouldExportComments": export_comments,
+                # Without this Notion exports only pages shared with other people or
+                # the whole workspace, and silently leaves out private ones.
+                "includePrivatePages": True,
                 "exportOptions": {
                     "exportType": export_type,
                     "flattenExportFiletree": flatten,
